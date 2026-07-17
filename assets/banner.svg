@@ -1,47 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" fill="none" role="img" aria-label="Real-Estate AI OS">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0A0A12"/><stop offset="0.55" stop-color="#0D0B1F"/><stop offset="1" stop-color="#0A0F1E"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.22" cy="0.35" r="0.7">
-      <stop offset="0" stop-color="#7C3AED" stop-opacity="0.35"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="0.9" cy="0.7" r="0.7">
-      <stop offset="0" stop-color="#2563EB" stop-opacity="0.30"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#C4B5FD"/><stop offset="0.5" stop-color="#818CF8"/><stop offset="1" stop-color="#38BDF8"/>
-    </linearGradient>
-    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7C3AED"/><stop offset="0.5" stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/>
-    </linearGradient>
-    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
-      <path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
-    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0A12"/><stop offset="0.55" stop-color="#0D0B1F"/><stop offset="1" stop-color="#0A0F1E"/></linearGradient>
+    <radialGradient id="glow" cx="0.22" cy="0.35" r="0.7"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.38"><animate attributeName="stop-opacity" values="0.24;0.42;0.24" dur="4s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow2" cx="0.9" cy="0.7" r="0.7"><stop offset="0" stop-color="#2563EB" stop-opacity="0.32"><animate attributeName="stop-opacity" values="0.2;0.36;0.2" dur="5s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></radialGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C4B5FD"/><stop offset="0.5" stop-color="#818CF8"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset="0.5" stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
   </defs>
-  <rect width="1200" height="300" rx="20" fill="url(#bg)"/>
-  <rect width="1200" height="300" rx="20" fill="url(#grid)"/>
-  <rect width="1200" height="300" rx="20" fill="url(#glow)"/>
-  <rect width="1200" height="300" rx="20" fill="url(#glow2)"/>
+  <rect width="1200" height="300" rx="20" fill="url(#bg)"/><rect width="1200" height="300" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="300" rx="20" fill="url(#glow)"/><rect width="1200" height="300" rx="20" fill="url(#glow2)"/>
   <rect x="0.5" y="0.5" width="1199" height="299" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
-  <!-- automation node motif -->
   <g stroke="url(#line)" stroke-width="1.6" fill="none" opacity="0.55">
     <circle cx="1010" cy="150" r="60"/><circle cx="1010" cy="150" r="96" opacity="0.5"/>
-    <circle cx="1010" cy="150" r="6" fill="#38BDF8" stroke="none"/>
-    <circle cx="1010" cy="54"  r="5" fill="#7C3AED" stroke="none"/>
-    <circle cx="1106" cy="150" r="5" fill="#4F46E5" stroke="none"/>
-    <circle cx="1010" cy="246" r="5" fill="#06B6D4" stroke="none"/>
-    <circle cx="914"  cy="150" r="5" fill="#818CF8" stroke="none"/>
-    <line x1="1010" y1="90" x2="1010" y2="54"/><line x1="1046" y1="150" x2="1106" y2="150"/>
-    <line x1="1010" y1="210" x2="1010" y2="246"/><line x1="974" y1="150" x2="914" y2="150"/>
   </g>
-  <text x="70" y="118" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="52" font-weight="800" fill="url(#txt)">Real-Estate AI OS</text>
+  <circle cx="1010" cy="150" r="6" fill="#38BDF8"><animate attributeName="r" values="5;8;5" dur="2.2s" repeatCount="indefinite"/></circle>
+  <g>
+    <circle cx="1010" cy="90"  r="5" fill="#7C3AED"/><circle cx="1070" cy="150" r="5" fill="#4F46E5"/>
+    <circle cx="1010" cy="210" r="5" fill="#06B6D4"/><circle cx="950"  cy="150" r="5" fill="#818CF8"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 1010 150" to="360 1010 150" dur="12s" repeatCount="indefinite"/>
+  </g>
+  <text x="70" y="118" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="52" font-weight="800" fill="url(#txt)">Real-Estate AI OS</text>
   <rect x="72" y="138" width="150" height="4" rx="2" fill="url(#line)"/>
-  <text x="72" y="182" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="500" fill="#A9B2C7">Speed-to-lead automation architecture & case study</text>
-  <g font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600">
-    <g><rect x="72"  y="216" width="128" height="34" rx="17" fill="#7C3AED" fill-opacity="0.14" stroke="#7C3AED" stroke-opacity="0.5"/><text x="136" y="238" fill="#C4B5FD" text-anchor="middle">n8n</text></g>
-    <g><rect x="212" y="216" width="128" height="34" rx="17" fill="#4F46E5" fill-opacity="0.14" stroke="#4F46E5" stroke-opacity="0.5"/><text x="276" y="238" fill="#A5B4FC" text-anchor="middle">Meta CAPI</text></g>
-    <g><rect x="352" y="216" width="128" height="34" rx="17" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-opacity="0.5"/><text x="416" y="238" fill="#93C5FD" text-anchor="middle">AI Agents</text></g>
-    <g><rect x="492" y="216" width="128" height="34" rx="17" fill="#06B6D4" fill-opacity="0.14" stroke="#06B6D4" stroke-opacity="0.5"/><text x="556" y="238" fill="#67E8F9" text-anchor="middle">Airtable</text></g>
+  <text x="72" y="182" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="21" font-weight="500" fill="#A9B2C7">Speed-to-lead automation architecture & case study</text>
+  <g font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="14" font-weight="600">
+    <g><rect x="72"  y="216" width="128" height="34" rx="17" fill="#7C3AED" fill-opacity="0.14" stroke="#7C3AED" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.65;0.3" dur="3s" repeatCount="indefinite"/></rect><text x="136" y="238" fill="#C4B5FD" text-anchor="middle">n8n</text></g>
+    <g><rect x="212" y="216" width="128" height="34" rx="17" fill="#4F46E5" fill-opacity="0.14" stroke="#4F46E5" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.65;0.3" dur="3s" begin="0.4s" repeatCount="indefinite"/></rect><text x="276" y="238" fill="#A5B4FC" text-anchor="middle">Meta CAPI</text></g>
+    <g><rect x="352" y="216" width="128" height="34" rx="17" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.65;0.3" dur="3s" begin="0.8s" repeatCount="indefinite"/></rect><text x="416" y="238" fill="#93C5FD" text-anchor="middle">AI Agents</text></g>
+    <g><rect x="492" y="216" width="128" height="34" rx="17" fill="#06B6D4" fill-opacity="0.14" stroke="#06B6D4" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.65;0.3" dur="3s" begin="1.2s" repeatCount="indefinite"/></rect><text x="556" y="238" fill="#67E8F9" text-anchor="middle">Airtable</text></g>
   </g>
 </svg>
