@@ -1,0 +1,252 @@
+
+<style>
+.phase { border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 1rem 1.25rem; margin-bottom: 1rem; background: var(--color-background-primary); }
+.phase-header { display: flex; align-items: center; gap: 12px; margin-bottom: 0.75rem; }
+.phase-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.phase-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+.phase-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.day-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 0.75rem; }
+.day-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; cursor: pointer; border: 0.5px solid transparent; transition: border-color 0.15s; }
+.day-card:hover { border-color: var(--color-border-secondary); }
+.day-num { font-size: 11px; color: var(--color-text-tertiary); font-weight: 500; margin-bottom: 4px; }
+.day-task { font-size: 12px; color: var(--color-text-primary); font-weight: 500; line-height: 1.4; }
+.day-sub { font-size: 11px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.3; }
+.deliverable { font-size: 12px; color: var(--color-text-secondary); margin-top: 8px; padding-top: 8px; border-top: 0.5px solid var(--color-border-tertiary); }
+.deliverable span { font-weight: 500; color: var(--color-text-primary); }
+.metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 1rem; }
+.metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; text-align: center; }
+.metric-num { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.metric-label { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+</style>
+
+<h2 class="sr-only">Complete 30-day build and deployment roadmap for Real Estate AI OS</h2>
+
+<div class="metric-row">
+  <div class="metric"><div class="metric-num">30</div><div class="metric-label">Total days</div></div>
+  <div class="metric"><div class="metric-num">4 hrs</div><div class="metric-label">Per day</div></div>
+  <div class="metric"><div class="metric-num">120 hrs</div><div class="metric-label">Total work</div></div>
+  <div class="metric"><div class="metric-num">1 person</div><div class="metric-label">Solo build</div></div>
+</div>
+
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#EEEDFE;color:#3C3489">Phase 1 — Days 1–4</span>
+    <div>
+      <div class="phase-title">Foundation setup</div>
+      <div class="phase-sub">Accounts, keys, local dev environment, Supabase schema</div>
+    </div>
+  </div>
+  <div class="day-grid">
+    <div class="day-card" onclick="sendPrompt('What accounts and API keys do I need to set up on Day 1 for the Real Estate AI OS?')">
+      <div class="day-num">Day 1</div>
+      <div class="day-task">All accounts + keys</div>
+      <div class="day-sub">Supabase, Vercel, Twilio, VAPI, Meta, n8n cloud</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I set up the Supabase database schema for EstateFlow CRM on Day 2?')">
+      <div class="day-num">Day 2</div>
+      <div class="day-task">Supabase schema</div>
+      <div class="day-sub">All tables, RLS policies, migrations, seed data</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I set up Next.js 15 with Supabase Auth for EstateFlow on Day 3?')">
+      <div class="day-num">Day 3</div>
+      <div class="day-task">Next.js + Auth shell</div>
+      <div class="day-sub">Login, roles, org setup, mobile nav skeleton</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I set up n8n cloud and create the first lead webhook workflow on Day 4?')">
+      <div class="day-num">Day 4</div>
+      <div class="day-task">n8n first workflow</div>
+      <div class="day-sub">Webhook intake, Supabase write, basic test</div>
+    </div>
+  </div>
+  <div class="deliverable"><span>End of Phase 1:</span> Lead comes in via webhook → saves to Supabase. Auth works. Local dev runs.</div>
+</div>
+
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#FAECE7;color:#712B13">Phase 2 — Days 5–9</span>
+    <div>
+      <div class="phase-title">Speed-to-lead engine</div>
+      <div class="phase-sub">Twilio SMS + VAPI voice + GHL + no-answer retry loop</div>
+    </div>
+  </div>
+  <div class="day-grid">
+    <div class="day-card" onclick="sendPrompt('How do I integrate Twilio SMS into n8n to send instant SMS on Day 5?')">
+      <div class="day-num">Day 5</div>
+      <div class="day-task">Twilio SMS</div>
+      <div class="day-sub">n8n → Twilio → instant SMS in 30 sec</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I configure VAPI to make AI voice calls for real estate lead qualification?')">
+      <div class="day-num">Day 6</div>
+      <div class="day-task">VAPI setup</div>
+      <div class="day-sub">AI voice agent config, prompt, call trigger</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I write the VAPI qualification script with Claude for real estate leads?')">
+      <div class="day-num">Day 7</div>
+      <div class="day-task">VAPI qual script</div>
+      <div class="day-sub">Claude prompt: budget, area, timeline, financing</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I connect VAPI output back to n8n and update CRM status automatically?')">
+      <div class="day-num">Day 8</div>
+      <div class="day-task">VAPI → n8n → CRM</div>
+      <div class="day-sub">Call result → status update → GHL contact</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I build the no-answer retry loop in n8n for 10 min, 1 hr, next morning?')">
+      <div class="day-num">Day 9</div>
+      <div class="day-task">No-answer loop</div>
+      <div class="day-sub">Retry 10 min → 1 hr → morning → nurture</div>
+    </div>
+  </div>
+  <div class="deliverable"><span>End of Phase 2:</span> Lead in → SMS in 30 sec → VAPI call in 2 min → qualified/unqualified branching works.</div>
+</div>
+
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#FAEEDA;color:#633806">Phase 3 — Days 10–14</span>
+    <div>
+      <div class="phase-title">EstateFlow CRM — core modules</div>
+      <div class="phase-sub">Lead management, property inventory, 1-click calling, WhatsApp</div>
+    </div>
+  </div>
+  <div class="day-grid">
+    <div class="day-card" onclick="sendPrompt('How do I build the Lead Management module in EstateFlow CRM with Next.js?')">
+      <div class="day-num">Day 10</div>
+      <div class="day-task">Lead list + detail</div>
+      <div class="day-sub">CRUD, filters, status, timeline, notes</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I build 1-click Twilio call bridge in EstateFlow CRM?')">
+      <div class="day-num">Day 11</div>
+      <div class="day-task">1-click call bridge</div>
+      <div class="day-sub">Twilio bridge, call log, outcome recording</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I build property inventory module in EstateFlow with image upload to Supabase Storage?')">
+      <div class="day-num">Day 12</div>
+      <div class="day-task">Property inventory</div>
+      <div class="day-sub">CRUD, images, docs, availability, match</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I build WhatsApp follow-up automation with templates in EstateFlow?')">
+      <div class="day-num">Day 13</div>
+      <div class="day-task">WhatsApp follow-up</div>
+      <div class="day-sub">Templates, 1-click send, property share</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I build the mobile dashboard in EstateFlow with bottom navigation?')">
+      <div class="day-num">Day 14</div>
+      <div class="day-task">Mobile dashboard</div>
+      <div class="day-sub">Bottom nav, metrics cards, activity feed</div>
+    </div>
+  </div>
+  <div class="deliverable"><span>End of Phase 3:</span> Agent can log in on mobile, see leads, call, send WhatsApp, manage properties.</div>
+</div>
+
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#E6F1FB;color:#0C447C">Phase 4 — Days 15–17</span>
+    <div>
+      <div class="phase-title">Virtual tours + appointment system</div>
+      <div class="phase-sub">SuperSplat integration, booking, reminders, no-show recovery</div>
+    </div>
+  </div>
+  <div class="day-grid">
+    <div class="day-card" onclick="sendPrompt('How do I integrate SuperSplat 3D tour links into the property sharing workflow?')">
+      <div class="day-num">Day 15</div>
+      <div class="day-task">SuperSplat workflow</div>
+      <div class="day-sub">Video → 3DGS → URL stored in property record</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I build the appointment booking system with calendar and SMS confirmation?')">
+      <div class="day-num">Day 16</div>
+      <div class="day-task">Appointment system</div>
+      <div class="day-sub">Calendar booking, confirm SMS, reminder 24 hr</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I build no-show recovery workflow in n8n with AI reschedule call?')">
+      <div class="day-num">Day 17</div>
+      <div class="day-task">No-show recovery</div>
+      <div class="day-sub">Auto SMS + AI reschedule call + loop back</div>
+    </div>
+  </div>
+  <div class="deliverable"><span>End of Phase 4:</span> Qualified lead gets tour link, books visit, gets reminders. No-shows auto-rescheduled.</div>
+</div>
+
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#FAEEDA;color:#633806">Phase 5 — Days 18–20</span>
+    <div>
+      <div class="phase-title">Meta CAPI + audience automation</div>
+      <div class="phase-sub">All CAPI events, Custom Audiences sync, closed loop</div>
+    </div>
+  </div>
+  <div class="day-grid">
+    <div class="day-card" onclick="sendPrompt('How do I send Meta CAPI events from n8n for Lead, Contact, CompleteRegistration?')">
+      <div class="day-num">Day 18</div>
+      <div class="day-task">CAPI events 1–4</div>
+      <div class="day-sub">Lead, Contact, CompleteReg, Schedule events</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I send Meta CAPI Purchase event with property value and set up Custom Audiences API sync?')">
+      <div class="day-num">Day 19</div>
+      <div class="day-task">CAPI events 5–7</div>
+      <div class="day-sub">ViewContent, Checkout, Purchase with value</div>
+    </div>
+    <div class="day-card" onclick="sendPrompt('How do I automate Meta Custom Audiences sync from CRM status changes via n8n?')">
+      <div class="day-num">Day 20</div>
+      <div class="day-task">Audience auto-sync</div>
+      <div class="day-sub">10 segments, add/remove on status change</div>
+    </div>
+  </div>
+  <div class="deliverable"><span>End of Day 20 — BUILD COMPLETE:</span> Full system live. Every lead journey automated end to end. Meta learning from real conversions.</div>
+</div>
+
+<div class="phase" style="border-color: var(--color-border-success);">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:#EAF3DE;color:#27500A">Phase 6 — Days 21–30</span>
+    <div>
+      <div class="phase-title">Production testing + hardening + launch</div>
+      <div class="phase-sub">End-to-end tests, real leads, edge cases, performance, launch</div>
+    </div>
+  </div>
+  <div class="day-grid">
+    <div class="day-card">
+      <div class="day-num">Day 21–22</div>
+      <div class="day-task">Full flow test</div>
+      <div class="day-sub">100 fake leads through every path</div>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Day 23</div>
+      <div class="day-task">Edge case fixes</div>
+      <div class="day-sub">No-answer, duplicate, failed calls</div>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Day 24</div>
+      <div class="day-task">CAPI validation</div>
+      <div class="day-sub">Meta Events Manager — check EMQ scores</div>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Day 25</div>
+      <div class="day-task">Mobile UX polish</div>
+      <div class="day-sub">Agent app — real phone testing</div>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Day 26</div>
+      <div class="day-task">Load test</div>
+      <div class="day-sub">50 simultaneous leads, stress Twilio</div>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Day 27</div>
+      <div class="day-task">1 pilot client</div>
+      <div class="day-sub">Real leads, real agents — supervised run</div>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Day 28</div>
+      <div class="day-task">Pilot fixes</div>
+      <div class="day-sub">Fix real-world issues from pilot</div>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Day 29</div>
+      <div class="day-task">Docs + onboarding</div>
+      <div class="day-sub">Setup guide, client SOP, video walkthrough</div>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Day 30</div>
+      <div class="day-task">Production launch</div>
+      <div class="day-sub">Vercel prod deploy, monitoring live</div>
+    </div>
+  </div>
+  <div class="deliverable"><span>End of Day 30:</span> Production-ready. Pilot client happy. System documented. Ready to sell.</div>
+</div>
